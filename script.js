@@ -86,7 +86,8 @@ faqItems.forEach(d => d.addEventListener('toggle', () => {
   if (d.open) faqItems.filter(o => o !== d).forEach(o => (o.open = false));
 }));
 
-/* ---------- ולידציה ---------- */
+/* ---------- ולידציה: רצה רק אם יש טופס. הדפים הציבוריים בלי טופס. ---------- */
+if ($('#leadForm')) {
 // מספר ישראלי: נייד 05X-XXXXXXX, קווי 0X-XXXXXXX, וגם 07X. תומך ב-+972 / רווחים / מקפים
 const PHONE_RE = /^0(?:5\d{8}|7\d{8}|[23489]\d{7})$/;
 
@@ -193,8 +194,6 @@ form.addEventListener('submit', async e => {
     successBox.hidden = false;
     successBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
     $('#successTitle').focus({ preventScroll: true });
-    if (typeof gtag === 'function') gtag('event', 'generate_lead');
-    if (typeof fbq === 'function') fbq('track', 'Lead');
   }
 });
 
@@ -205,6 +204,8 @@ $('#resetForm').addEventListener('click', () => {
   successBox.hidden = true;
   $('#name').focus();
 });
+
+}
 
 /* ---------- קרוסלת התמונות בהיירו – צעד אחד בכל שנייה ---------- */
 // מונע ב-JS ולא באנימציית CSS, כדי שתזוז גם בטלפונים עם "הפחתת תנועה" / חיסכון בסוללה
@@ -332,27 +333,22 @@ new IntersectionObserver(([e]) => {
 }, { threshold: 0.3 }).observe(tabScreen.parentElement);
 
 /* ---------- אישור אחרי לחיצה על וואטסאפ ---------- */
-// שעות פעילות: א'–ה' 07:30–18:00, ו' 07:30–13:00 (שעון ישראל)
-const DAY_NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+// הגשה לטסט בימים א׳–ה׳. אין שעות פתיחה מספריות באתר.
 const israelNow = () => {
   const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Jerusalem', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+    timeZone: 'Asia/Jerusalem', weekday: 'short', hourCycle: 'h23'
   }).formatToParts(new Date());
-  const get = t => parts.find(p => p.type === t).value;
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  return { day, mins: Number(get('hour')) * 60 + Number(get('minute')) };
+  const weekday = parts.find(p => p.type === 'weekday').value;
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday);
+  return { day };
 };
-const OPEN = 7 * 60 + 30;
-const closeAt = day => (day <= 4 ? 18 * 60 : day === 5 ? 13 * 60 : 0);
 
 const replyEta = () => {
-  const { day, mins } = israelNow();
-  if (mins >= OPEN && mins < closeAt(day)) return { open: true, text: 'יחזור אליך תוך דקות' };
-  // היום הפעיל הבא (שבת סגור)
-  let next = mins < OPEN && closeAt(day) ? day : (day + 1) % 7;
-  if (next === 6) next = 0;
-  const when = next === day ? 'היום' : next === (day + 1) % 7 ? 'מחר' : `ביום ${DAY_NAMES[next]}`;
-  return { open: false, text: `יחזור אליך ${when} מ-07:30` };
+  const { day } = israelNow();
+  if (day === 5 || day === 6) {
+    return { open: false, text: 'אין הגשה לטסט בשישי ובשבת — נחזור לתיאום בימים א׳–ה׳' };
+  }
+  return { open: true, text: 'יחזור אליך לתיאום התור' };
 };
 
 const waBox = $('#waConfirm');
@@ -363,7 +359,7 @@ let waTimer = 0;
 const openWaConfirm = href => {
   const eta = replyEta();
   $('#waEta').textContent = eta.text;
-  $('#waStatus').textContent = eta.open ? 'מקוון עכשיו' : 'נחזור בשעות הפעילות';
+  $('#waStatus').textContent = eta.open ? 'תיאום בימים א׳–ה׳' : 'אין הגשה לטסט בשישי ובשבת';
   $('#waRetry').href = href;
   waLastFocus = document.activeElement;
   waBox.classList.remove('is-shown');
@@ -406,5 +402,8 @@ waBox.addEventListener('keydown', e => {
 
 /* ---------- כל כפתור "בדיקה והכנה" ממקד את הטופס ---------- */
 $$('a[href="#lead"]').forEach(a => a.addEventListener('click', () => {
-  setTimeout(() => { if (!form.hidden) $('#name').focus({ preventScroll: true }); }, 500);
+  const leadForm = $('#leadForm');
+  const name = $('#name');
+  if (!leadForm || leadForm.hidden || !name) return;
+  setTimeout(() => name.focus({ preventScroll: true }), 500);
 }));
