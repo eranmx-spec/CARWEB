@@ -1,0 +1,43 @@
+/* מדריך הטסט – תמה "מד מוכנות" (נטען אחרי lp.css) */
+.t-guide{--accent:#2fd3a0;--accent-2:#8ff0cf;--ok:#2fd3a0}
+.ring{position:absolute;z-index:4;bottom:16%;right:calc(100% - 34px);width:112px;height:112px;border-radius:50%;background:#05080c;border:2px solid #39414d;box-shadow:0 12px 30px rgba(0,0,0,.5);display:grid;place-items:center}
+.ring svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring__bg{stroke:rgba(255,255,255,.1)}
+.ring__fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ringfill 5s ease-out infinite}
+@keyframes ringfill{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.ring__t{text-align:center;line-height:1.05;position:relative}
+.ring__t b{display:block;font-size:2rem;font-weight:900;color:#fff}
+.ring__t small{display:block;font-size:.66rem;color:#c8d2dc;margin-top:2px}
+.gauge{position:sticky;top:64px;z-index:20;background:rgba(11,16,22,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:20px}
+.gauge__top{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;font-weight:700}
+.gauge__top b{font-size:1.15rem;color:var(--accent-2)}
+.gauge__top span#gMsg{color:var(--txt-mute);font-weight:500}
+.gauge__bar{height:10px;border-radius:10px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+.gauge__bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(270deg,var(--accent),#8ff0cf);transition:width .35s ease;margin-inline-start:0}
+.cl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.cl{margin:0;border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));min-width:0}
+.cl legend{padding:0 8px;font-weight:900;font-size:1.1rem}
+.cl legend small{display:block;color:var(--txt-mute);font-weight:500;font-size:.85rem}
+.cl ul{display:grid;gap:8px;margin-top:8px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;min-height:48px;transition:background .2s,border-color .2s}
+.cl label:hover{border-color:var(--accent)}
+.cl input{position:absolute;opacity:0;width:1px;height:1px}
+.cl .tick{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #6b7480;display:grid;place-items:center;margin-top:1px;transition:all .2s}
+.cl input:checked + .tick{background:var(--accent);border-color:var(--accent)}
+.cl input:checked + .tick::after{content:"";width:6px;height:12px;border:solid #04251b;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cl input:checked ~ .txt{color:var(--txt-mute);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.cl input:focus-visible + .tick{outline:3px solid #ffd400;outline-offset:3px}
+.cl label:has(input:checked){background:rgba(47,211,160,.1);border-color:rgba(47,211,160,.5)}
+.gauge__cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:22px;padding:18px 22px;border-radius:var(--radius);border:1px dashed var(--accent);background:rgba(47,211,160,.06)}
+.gauge__cta p{margin:0;font-weight:700;flex:1 1 280px}
+.more--4{grid-template-columns:repeat(4,1fr)}
+.note a,.checklist a,.faq a{color:var(--accent-2)}
+@media (max-width:1000px){.cl-grid{grid-template-columns:1fr}.more--4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+ .ring{right:auto;left:-14px;bottom:auto;top:10%;width:92px;height:92px}
+ .ring__t b{font-size:1.6rem}
+ .ring__t small{font-size:.58rem}
+ .gauge{top:56px;padding:10px 14px}
+ .more--4{grid-template-columns:1fr}
+}
