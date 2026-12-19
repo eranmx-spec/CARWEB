@@ -1,0 +1,69 @@
+/* מדריכי טסט ורכב 19.12.2026 – תוספות משותפות לדפי המדריך (נטען אחרי lp.css) */
+.t-haifa{--accent:#3aa0ff;--accent-2:#8cc8ff}
+.t-krayot{--accent:#2fd3a0;--accent-2:#8ff0cf}
+.t-weekend{--accent:#b58cff;--accent-2:#d6c2ff}
+.t-when{--accent:#ffb020;--accent-2:#ffd27a}
+.btn--tel{background:#fff;color:#0b1016}
+.btn--tel svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero__cta .btn--tel,.final .btn--tel{margin-inline-start:0}
+.callline{margin-top:12px;color:var(--txt-mute);font-size:.98rem}
+.callline a{color:var(--accent-2);font-weight:800;text-decoration:none;direction:ltr;unicode-bidi:embed}
+.badge{position:absolute;z-index:4;top:12%;right:calc(100% - 44px);min-width:140px;padding:12px 14px;border-radius:18px;background:#0b1016;border:2px solid var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.55);text-align:center;animation:badgefloat 5s ease-in-out infinite}
+.badge b{display:block;font-size:1.7rem;font-weight:900;line-height:1;color:var(--accent-2);direction:ltr;unicode-bidi:embed}
+.badge span{display:block;margin-top:4px;font-size:.86rem;color:#dbe3ea}
+@keyframes badgefloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(-2deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{padding:10px 18px;border-radius:999px;border:1.5px solid var(--accent);background:rgba(255,255,255,.04);font-weight:800}
+.chips li{animation:chipglow 4s ease-in-out infinite}
+.chips li:nth-child(2){animation-delay:.6s}.chips li:nth-child(3){animation-delay:1.2s}.chips li:nth-child(4){animation-delay:1.8s}.chips li:nth-child(5){animation-delay:2.4s}
+@keyframes chipglow{0%,100%{box-shadow:0 0 0 0 rgba(47,211,160,0)}50%{box-shadow:0 0 0 4px rgba(47,211,160,.18)}}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hours__card{padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,rgba(181,140,255,.14),rgba(255,255,255,.02));text-align:center}
+.hours__card b{display:block;font-size:1.25rem;margin-bottom:6px}
+.hours__card strong{display:block;font-size:2rem;font-weight:900;color:var(--accent-2);line-height:1.1}
+.hours__card span{display:block;margin-top:8px;color:var(--txt-mute)}
+.hours__card--off strong{color:#ff8a80;font-size:1.4rem}
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps4 li{position:relative;padding:20px 18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.steps4 li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#0b1016;font-weight:900;margin-bottom:10px}
+.steps4 h3{margin:0 0 6px;font-size:1.1rem}
+.steps4 p{margin:0;color:var(--txt-mute)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards3 .cardx{padding:20px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.cards3 .cardx h3{margin:0 0 8px;font-size:1.12rem}
+.cards3 .cardx p{margin:0;color:var(--txt-mute)}
+.road a,.duo a,.tip a,.note a,.checklist a,.faq a,.cardx a,.steps4 a,.calc a,.guides-strip a{color:var(--accent-2)}
+/* guides strip */
+.guides-strip{margin-top:26px}
+.guides-strip h3{margin:0 0 12px;font-size:1.1rem}
+.guides-strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.guides-strip a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-decoration:none;font-weight:700}
+.guides-strip a:hover,.guides-strip a[aria-current="page"]{border-color:var(--accent);background:rgba(255,255,255,.08)}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.calc__form,.calc__out{border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03);padding:22px}
+.calc fieldset{border:0;margin:0 0 16px;padding:0}
+.calc legend{font-weight:800;margin-bottom:8px}
+.calc .modes{display:flex;flex-wrap:wrap;gap:10px}
+.calc .modes label{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;font-weight:700}
+.calc .modes input{accent-color:var(--accent);width:18px;height:18px}
+.calc .modes label:has(input:checked){border-color:var(--accent);background:rgba(255,176,32,.12)}
+.calc label.fld{display:block;font-weight:700;margin:10px 0 6px}
+.calc input[type=date],.calc select{width:100%;min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:#0b1016;color:var(--txt);font:inherit;font-size:1.05rem}
+.calc .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc .hint{color:var(--txt-mute);font-size:.92rem;margin:6px 0 0}
+.calc__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.calc__out{min-height:220px}
+.calc__big{font-size:2.6rem;font-weight:900;line-height:1;color:var(--accent-2)}
+.calc__status{display:inline-block;margin:10px 0;padding:4px 12px;border-radius:999px;font-weight:800;background:rgba(255,255,255,.08)}
+.calc__status--ok{background:rgba(47,211,160,.18);color:#8ff0cf}
+.calc__status--soon{background:rgba(255,176,32,.2);color:#ffd27a}
+.calc__status--late{background:rgba(255,95,87,.2);color:#ffb3ae}
+.calc__out p{margin:8px 0;color:var(--txt-mute)}
+.calc__out b.d{color:var(--txt)}
+.calc__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.calc__err{color:#ffb3ae;font-weight:700}
+@media (max-width:1000px){.steps4,.hours{grid-template-columns:repeat(2,1fr)}.cards3{grid-template-columns:1fr}}
+@media (max-width:760px){.steps4,.hours,.calc{grid-template-columns:1fr}.badge{right:auto;left:-8px;top:4%;min-width:112px;padding:9px 10px}.badge b{font-size:1.35rem}
+ .mobile-bar{gap:8px}.mobile-bar .btn--tel{flex:0 0 auto;padding-inline:14px}}
+@media (prefers-reduced-motion:reduce){.badge,.chips li{animation:none}}
