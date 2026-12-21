@@ -117,7 +117,7 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-lin
 }
 .pill__dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-.hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem)}
+.hero h1{font-size:clamp(1.85rem,5.2vw,3.35rem)}
 .hero__sub{font-size:clamp(1.02rem,1.5vw,1.2rem);color:#c8d4e0;max-width:56ch}
 .hero__sub b{color:#fff}
 .hero__bullets{display:grid;gap:10px;margin:22px 0 28px}
@@ -367,6 +367,9 @@ input.invalid,textarea.invalid{border-color:var(--bad);box-shadow:0 0 0 4px rgba
 }
 .btn--wa:hover{box-shadow:0 16px 34px rgba(37,211,102,.45)}
 .btn--wa svg{fill:currentColor;stroke:none;width:1.2em;height:1.2em}
+.btn--tel{--bg:#fff;--fg:#0b1016;--bd:#fff}
+.btn--tel svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card-form .btn--tel{margin-top:10px}
 
 .hero__wa-note{
   margin:16px 0 0;padding:12px 16px;font-size:.95rem;color:#d6e3d9;
@@ -424,6 +427,7 @@ input.invalid,textarea.invalid{border-color:var(--bad);box-shadow:0 0 0 4px rgba
 
 .mobile-bar__main{flex:2 1 auto}
 .mobile-bar .btn--outline{flex:0 0 auto;padding-inline:.9em}
+.mobile-bar .btn--tel{flex:0 0 auto;padding-inline:14px}
 
 /* ---------- legal page ---------- */
 .legal{padding:48px 0 72px;background:var(--ink)}
